@@ -1,0 +1,19 @@
+services:
+  paperwork:
+    build:
+      context: .
+    image: paperwork:local
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 2g
+    cpus: 2
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m,mode=1777
+    ports:
+      - '127.0.0.1:3000:3000'
